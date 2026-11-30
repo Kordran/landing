@@ -101,29 +101,31 @@ export default function Home() {
             <div className="min-w-0 lg:px-8">
               <div className="w-full lg:mx-auto lg:max-w-[min(50vw,41.8rem)]">
                 <h1 className="text-balance font-display text-display-sm font-normal tracking-[-0.025em] text-ink-primary lg:text-display-md">
-                  Kordran finds where you&apos;re losing cash on suppliers,
-                  tariffs, and scrap. Then we go get it back.
+                  Kordran finds where you&apos;re overpaying on suppliers,
+                  freight, tariffs, and scrap. Then we give your team the proof
+                  to fix it.
                 </h1>
 
                 <p className="mt-7 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
-                  Most manufacturers overpay in the gap between purchasing,
+                  Most manufacturers leak margin in the gap between purchasing,
                   customs, and accounts payable. Suppliers bill surcharges that
-                  don&apos;t match the contract. Supplier tariff charges never
-                  get refunded. Freight gets rushed. Scrap leaves the building
-                  for pennies.
+                  don&apos;t match the contract. Freight gets rushed. Tariff
+                  charges go unchecked, and scrap leaves the building for
+                  pennies.
                 </p>
 
                 <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
-                  <span className="font-medium">Kordran owns the fix.</span> We
-                  go through your data, walk your floor, and work with your
-                  suppliers, haulers, and processors, on your terms, to recover
-                  the money. Your broker files with customs. We handle
-                  everything else.
+                  Kordran audits your records, maps your true landed cost, and
+                  hands your team supplier-by-supplier dispute packets,
+                  competing scrap bids, and sourcing math to cut future unit
+                  cost. Your broker files with customs; your team keeps control
+                  of vendor relationships.
                 </p>
 
                 <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
-                  Then we stay on it. Every month we check new bills before
-                  they&apos;re paid, so the same problems don&apos;t come back.
+                  Then we stay on it. Every month we screen new bills and price
+                  increases before bad rates stick, and track promised credits
+                  until they post.
                 </p>
 
                 <div className="mt-8">
