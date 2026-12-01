@@ -13,6 +13,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     home,
+    {
+      url: `${SITE_URL}/privacy`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/terms`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    },
     ...getPublishedNotes().map((note) => ({
       url: `${SITE_URL}/notes/${note.slug}`,
       lastModified: note.updatedAt,
