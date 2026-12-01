@@ -102,8 +102,8 @@ export default function Home() {
               <div className="w-full lg:mx-auto lg:max-w-[min(50vw,41.8rem)]">
                 <h1 className="text-balance font-display text-display-sm font-normal tracking-[-0.025em] text-ink-primary lg:text-display-md">
                   Kordran finds where you&apos;re overpaying on suppliers,
-                  freight, tariffs, and scrap. Then we give your team the proof
-                  to fix it.
+                  freight, tariffs, and scrap—and drives the recovery until the
+                  money lands.
                 </h1>
 
                 <p className="mt-7 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
@@ -115,17 +115,17 @@ export default function Home() {
                 </p>
 
                 <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
-                  Kordran audits your records, maps your true landed cost, and
-                  hands your team supplier-by-supplier dispute packets,
-                  competing scrap bids, and sourcing math to cut future unit
-                  cost. Your broker files with customs; your team keeps control
-                  of vendor relationships.
+                  Kordran audits your records, models your true landed cost, and
+                  works alongside your team to execute the fix—running supplier
+                  disputes until credits post, benchmarking competing scrap
+                  bids, coordinating refund packages with your customs broker,
+                  and resetting future unit pricing.
                 </p>
 
                 <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
                   Then we stay on it. Every month we screen new bills and price
-                  increases before bad rates stick, and track promised credits
-                  until they post.
+                  hikes before bad rates stick, measured directly against hard
+                  dollars recovered and saved.
                 </p>
 
                 <div className="mt-8">
