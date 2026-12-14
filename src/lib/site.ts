@@ -7,15 +7,15 @@ export const siteName = "Kordran";
 export const contactEmail = "contact@kordran.com";
 
 export const defaultTitle =
-  "Kordran | Supplier Billing, Tariff & Scrap Cash Recovery";
+  "Kordran | Supplier Billing, Tariffs & Freight";
 
 export const titleTemplate = "%s | Kordran";
 
 export const siteDescription =
-  "Kordran finds where manufacturers overpay on suppliers, freight, tariffs, and scrap, and drives the recovery until the money lands.";
+  "Supplier billing, tariffs, and freight. Kordran finds where manufacturers overpay and drives the recovery until the money lands.";
 
 export const headline =
-  "Kordran finds where you're overpaying on suppliers, freight, tariffs, and scrap—and drives the recovery until the money lands.";
+  "Supplier billing, tariffs & freight. Kordran finds where you're overpaying—and drives the recovery until the money lands.";
 
 export const organizationDescription =
   "Kordran audits records, models true landed cost, and works with the client's team until credits post, scrap bids are benchmarked, refund packages are with the customs broker, and future unit pricing is reset. Kordran is not a customs broker and does not file customs entries.";
@@ -39,14 +39,14 @@ export const knowsAbout = [
 /** Names are phrases that appear on the homepage. */
 export const services = [
   {
-    name: "Kordran finds where you're overpaying on suppliers, freight, tariffs, and scrap—and drives the recovery until the money lands.",
+    name: "Supplier billing, tariffs & freight. Kordran finds where you're overpaying—and drives the recovery until the money lands.",
     description:
       "Most manufacturers leak margin in the gap between purchasing, customs, and accounts payable.",
   },
   {
     name: "Kordran audits your records, models your true landed cost, and works alongside your team to execute the fix.",
     description:
-      "Running supplier disputes until credits post, benchmarking competing scrap bids, coordinating refund packages with your customs broker, and resetting future unit pricing.",
+      "Running supplier disputes until credits post, coordinating refund packages with your customs broker, and resetting future unit pricing. Scrap and revert come after that: competing bids, then the settlement checks.",
   },
   {
     name: "Then we stay on it.",

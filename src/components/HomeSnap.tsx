@@ -3,10 +3,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 const COMMIT = 28;
-const DURATION = 400;
+const DURATION = 320;
 
 function glide(t: number) {
-  return t * t * (3 - 2 * t);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
 export default function HomeSnap({ children }: { children: ReactNode }) {

@@ -101,25 +101,25 @@ export default function Home() {
             <div className="min-w-0 lg:px-8">
               <div className="w-full lg:mx-auto lg:max-w-[min(50vw,41.8rem)]">
                 <h1 className="text-balance font-display text-display-sm font-normal tracking-[-0.025em] text-ink-primary lg:text-display-md">
-                  Kordran finds where you&apos;re overpaying on suppliers,
-                  freight, tariffs, and scrap—and drives the recovery until the
-                  money lands.
+                  Supplier billing, tariffs &amp; freight. Kordran finds where
+                  you&apos;re overpaying—and drives the recovery until the money
+                  lands.
                 </h1>
 
                 <p className="mt-7 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
                   Most manufacturers leak margin in the gap between purchasing,
                   customs, and accounts payable. Suppliers bill surcharges that
                   don&apos;t match the contract. Freight gets rushed. Tariff
-                  charges go unchecked, and scrap leaves the building for
-                  pennies.
+                  charges go unchecked.
                 </p>
 
                 <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
                   Kordran audits your records, models your true landed cost, and
                   works alongside your team to execute the fix—running supplier
-                  disputes until credits post, benchmarking competing scrap
-                  bids, coordinating refund packages with your customs broker,
-                  and resetting future unit pricing.
+                  disputes until credits post, coordinating refund packages with
+                  your customs broker, and resetting future unit pricing. Scrap
+                  and revert come after that: competing bids, then the
+                  settlement checks.
                 </p>
 
                 <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
