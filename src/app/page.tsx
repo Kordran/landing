@@ -54,7 +54,7 @@ export default function Home() {
         <Link href="/">Home</Link>
         <a href={`mailto:${contactEmail}`}>Contact</a>
       </nav>
-      <main className="relative isolate flex-1">
+      <main className="relative isolate flex flex-1 flex-col justify-center">
         <div
           className="pointer-events-none absolute inset-0 -z-10 hidden hairline-fade lg:block"
           aria-hidden="true"
@@ -90,7 +90,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className={`${frame} hero-pad px-10 pt-12 pb-14 lg:px-6 lg:pt-[clamp(6rem,18vh,11rem)] lg:pb-16`}>
+        <div className={`${frame} hero-pad px-10 py-12 lg:px-6 lg:py-16`}>
           <div className="kordran-grid items-start">
             <div className="hidden lg:block" aria-hidden="true" />
 

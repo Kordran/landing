@@ -169,10 +169,10 @@ body:has(.home-snap) {
   outline-offset: 2px;
 }
 
-/* Short desktop heights keep the footer on screen without changing the 900px+ rhythm. */
+/* Short desktop heights keep the centered block clear of the footer. */
 @media (min-width: 1024px) and (max-height: 840px) {
   .hero-pad {
-    padding-top: clamp(3.5rem, 8vh, 6rem);
-    padding-bottom: 1rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 }
