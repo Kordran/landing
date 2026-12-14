@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alexandria, SUSE } from "next/font/google";
+import localFont from "next/font/local";
 import JsonLd from "@/components/JsonLd";
 import { getHomeGraph } from "@/lib/jsonld";
 import {
@@ -12,17 +12,17 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
-const alexandria = Alexandria({
+const alexandria = localFont({
+  src: "../../assets/fonts/Alexandria-latin.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400 500",
   display: "swap",
 });
 
-const suse = SUSE({
+const suse = localFont({
+  src: "../../assets/fonts/SUSE-latin.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400 500",
   display: "swap",
 });
 
