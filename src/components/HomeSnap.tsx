@@ -24,7 +24,6 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
     let accTimer = 0;
     let token = 0;
     let frame = 0;
-    let travel = 0;
     let lockUntil = 0;
     let touchX = 0;
     let touchY = 0;
@@ -77,12 +76,10 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
       const my = ++token;
       const distance = top - from;
       animating = true;
-      travel = distance;
       acc = 0;
       if (reduce) {
         el.scrollTop = top;
         animating = false;
-        travel = 0;
         lockUntil = performance.now() + 200;
         return;
       }
@@ -103,7 +100,6 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
         track.style.willChange = "";
         document.documentElement.removeAttribute("data-snap-glide");
         animating = false;
-        travel = 0;
         lockUntil = performance.now() + 220;
       };
       frame = requestAnimationFrame(tick);
