@@ -48,11 +48,6 @@ export const services = [
     description:
       "Running supplier disputes until credits post, coordinating refund packages with your customs broker, and resetting future unit pricing. Scrap and revert come after that: competing bids, then the settlement checks.",
   },
-  {
-    name: "Then we stay on it.",
-    description:
-      "Every month we screen new bills and price hikes before bad rates stick, measured directly against hard dollars recovered and saved.",
-  },
 ] as const;
 
 export const audience =

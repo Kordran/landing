@@ -122,12 +122,6 @@ export default function Home() {
                   settlement checks.
                 </p>
 
-                <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
-                  Then we stay on it. Every month we screen new bills and price
-                  hikes before bad rates stick, measured directly against hard
-                  dollars recovered and saved.
-                </p>
-
                 <div className="mt-8">
                   <a
                     className={`${cta} inline-flex border-brand-blue bg-brand-blue text-white`}
