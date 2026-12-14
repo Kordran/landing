@@ -25,6 +25,7 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
     let token = 0;
     let frame = 0;
     let travel = 0;
+    let lockUntil = 0;
     let touchX = 0;
     let touchY = 0;
 
@@ -78,12 +79,11 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
       animating = true;
       travel = distance;
       acc = 0;
-      el.style.scrollSnapType = "none";
       if (reduce) {
         el.scrollTop = top;
         animating = false;
         travel = 0;
-        el.style.scrollSnapType = "";
+        lockUntil = performance.now() + 200;
         return;
       }
       track.style.willChange = "transform";
@@ -104,26 +104,24 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
         document.documentElement.removeAttribute("data-snap-glide");
         animating = false;
         travel = 0;
-        el.style.scrollSnapType = "";
+        lockUntil = performance.now() + 220;
       };
       frame = requestAnimationFrame(tick);
     };
 
     const onWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      if (animating) {
+      if (animating || performance.now() < lockUntil) {
         event.preventDefault();
-        if (Math.sign(event.deltaY) !== Math.sign(travel)) {
-          const { list, best } = nearest();
-          const reverse = best + (event.deltaY > 0 ? 1 : -1);
-          if (reverse >= 0 && reverse < list.length) go(reverse);
-        }
         return;
       }
       const { list, best } = nearest();
       const dir = event.deltaY > 0 ? 1 : -1;
       const next = best + dir;
-      if (next < 0 || next >= list.length) return;
+      if (next < 0 || next >= list.length) {
+        event.preventDefault();
+        return;
+      }
       if (dir > 0 && best === 0) {
         const bottom = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
         if (el.scrollTop < bottom - 2) {
@@ -158,7 +156,7 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
     };
 
     const onTouchMove = (event: TouchEvent) => {
-      if (animating) {
+      if (animating || performance.now() < lockUntil) {
         event.preventDefault();
         return;
       }
@@ -167,7 +165,10 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
       if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx)) return;
       const { list, best } = nearest();
       const next = best + (dy > 0 ? 1 : -1);
-      if (next < 0 || next >= list.length) return;
+      if (next < 0 || next >= list.length) {
+        event.preventDefault();
+        return;
+      }
       if (dy > 0 && best === 0) {
         const bottom = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
         if (el.scrollTop < bottom - 2) return;
@@ -177,16 +178,19 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
     };
 
     const onTouchEnd = (event: TouchEvent) => {
+      if (animating || performance.now() < lockUntil) return;
       const dy = touchY - event.changedTouches[0].clientY;
       const dx = touchX - event.changedTouches[0].clientX;
       if (Math.abs(dy) < COMMIT || Math.abs(dy) < Math.abs(dx)) return;
       const { list, best } = nearest();
+      const next = best + (dy > 0 ? 1 : -1);
+      if (next < 0 || next >= list.length) return;
       if (dy > 0 && best === 0) {
         const bottom = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
         if (el.scrollTop < bottom - 2) return;
       }
       if (dy < 0 && best === 0 && el.scrollTop > 2) return;
-      go(best + (dy > 0 ? 1 : -1));
+      go(next);
     };
 
     const onKey = (event: KeyboardEvent) => {
@@ -224,7 +228,6 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
       el.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKey);
       token += 1;
-      el.style.scrollSnapType = "";
       document.documentElement.removeAttribute("data-snap-glide");
       track?.style.removeProperty("transform");
       track?.style.removeProperty("will-change");
