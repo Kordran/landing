@@ -101,25 +101,32 @@ export default function Home() {
             <div className="min-w-0 lg:px-8">
               <div className="w-full lg:mx-auto lg:max-w-[min(50vw,41.8rem)]">
                 <h1 className="text-balance font-display text-display-sm font-normal tracking-[-0.025em] text-ink-primary lg:text-display-md">
-                  Supplier billing, tariffs &amp; freight. Kordran finds where
-                  you&apos;re overpaying—and drives the recovery until the money
-                  lands.
+                  Supplier billing, tariffs &amp; freight.
+                  <br />
+                  Kordran finds where you&apos;re overpaying. Then we go get it
+                  back.
                 </h1>
 
                 <p className="mt-7 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
                   Most manufacturers leak margin in the gap between purchasing,
                   customs, and accounts payable. Suppliers bill surcharges that
                   don&apos;t match the contract. Freight gets rushed. Tariff
-                  charges go unchecked.
+                  charges go unchecked. Scrap leaves the building for pennies.
                 </p>
 
                 <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
-                  Kordran audits your records, models your true landed cost, and
-                  works alongside your team to execute the fix—running supplier
-                  disputes until credits post, coordinating refund packages with
-                  your customs broker, and resetting future unit pricing. Scrap
-                  and revert come after that: competing bids, then the
-                  settlement checks.
+                  <span className="font-medium">We own the fix.</span> Kordran
+                  audits your records, models your true landed cost, and works
+                  alongside your team to see it through. We run supplier
+                  disputes until credits post, coordinate refund packages with
+                  your customs broker, reset future unit pricing, and put scrap
+                  out to bid.
+                </p>
+
+                <p className="mt-5 text-pretty font-sans text-body-sm font-normal tracking-[-0.005em] text-black">
+                  Then we stay on it. We check new bills before they&apos;re
+                  paid and flag tariff or rate changes early, so the same
+                  problems don&apos;t come back.
                 </p>
 
                 <div className="mt-8">

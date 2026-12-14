@@ -12,13 +12,13 @@ export const defaultTitle =
 export const titleTemplate = "%s | Kordran";
 
 export const siteDescription =
-  "Supplier billing, tariffs, and freight. Kordran finds where manufacturers overpay and drives the recovery until the money lands.";
+  "Supplier billing, tariffs, and freight. Kordran finds where you're overpaying. Then we go get it back.";
 
 export const headline =
-  "Supplier billing, tariffs & freight. Kordran finds where you're overpaying—and drives the recovery until the money lands.";
+  "Supplier billing, tariffs & freight. Kordran finds where you're overpaying. Then we go get it back.";
 
 export const organizationDescription =
-  "Kordran audits records, models true landed cost, and works with the client's team until credits post, scrap bids are benchmarked, refund packages are with the customs broker, and future unit pricing is reset. Kordran is not a customs broker and does not file customs entries.";
+  "Kordran audits records, models true landed cost, and works with the client's team until credits post, refund packages are with the customs broker, future unit pricing is reset, and scrap is out to bid. Kordran is not a customs broker and does not file customs entries.";
 
 export const shareImagePlaces = "Based in California";
 
@@ -39,14 +39,19 @@ export const knowsAbout = [
 /** Names are phrases that appear on the homepage. */
 export const services = [
   {
-    name: "Supplier billing, tariffs & freight. Kordran finds where you're overpaying—and drives the recovery until the money lands.",
+    name: "Supplier billing, tariffs & freight.",
     description:
-      "Most manufacturers leak margin in the gap between purchasing, customs, and accounts payable.",
+      "Kordran finds where you're overpaying. Then we go get it back.",
   },
   {
-    name: "Kordran audits your records, models your true landed cost, and works alongside your team to execute the fix.",
+    name: "We own the fix.",
     description:
-      "Running supplier disputes until credits post, coordinating refund packages with your customs broker, and resetting future unit pricing. Scrap and revert come after that: competing bids, then the settlement checks.",
+      "Kordran audits your records, models your true landed cost, and works alongside your team to see it through.",
+  },
+  {
+    name: "Then we stay on it.",
+    description:
+      "We check new bills before they're paid and flag tariff or rate changes early, so the same problems don't come back.",
   },
 ] as const;
 
