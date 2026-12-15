@@ -4,9 +4,16 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 const COMMIT = 28;
 const DURATION = 320;
+const QUIET = 180;
 
 function glide(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function wheelPixels(event: WheelEvent) {
+  if (event.deltaMode === 1) return event.deltaY * 16;
+  if (event.deltaMode === 2) return event.deltaY * window.innerHeight;
+  return event.deltaY;
 }
 
 export default function HomeSnap({ children }: { children: ReactNode }) {
@@ -24,7 +31,7 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
     let accTimer = 0;
     let token = 0;
     let frame = 0;
-    let travel = 0;
+    let quietUntil = 0;
     let touchX = 0;
     let touchY = 0;
 
@@ -55,95 +62,77 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
       return { list, best };
     };
 
-    const track = el.querySelector<HTMLElement>(".home-snap-track");
+    const held = () => animating || performance.now() < quietUntil;
 
-    const commitVisual = () => {
-      if (!track) return;
-      const shift = new DOMMatrix(getComputedStyle(track).transform).m42;
-      if (!shift) return;
-      track.style.transform = "";
-      el.scrollTop -= shift;
+    const hold = () => {
+      quietUntil = performance.now() + QUIET;
     };
 
     const go = (index: number) => {
       const { list } = nearest();
       const target = list[index];
-      if (!target || !track) return;
-      commitVisual();
+      if (!target) return;
       const top = target.offsetTop;
       const from = el.scrollTop;
       if (Math.abs(from - top) < 2) return;
       const my = ++token;
       const distance = top - from;
       animating = true;
-      travel = distance;
       acc = 0;
-      el.style.scrollSnapType = "none";
+      hold();
       if (reduce) {
         el.scrollTop = top;
         animating = false;
-        travel = 0;
-        el.style.scrollSnapType = "";
+        hold();
         return;
       }
-      track.style.willChange = "transform";
       document.documentElement.setAttribute("data-snap-glide", "");
       const start = performance.now();
       const tick = (now: number) => {
         if (my !== token) return;
         const t = Math.min(1, (now - start) / DURATION);
-        const y = from + distance * glide(t);
-        track.style.transform = `translate3d(0, ${-(y - from)}px, 0)`;
+        el.scrollTop = from + distance * glide(t);
         if (t < 1) {
           frame = requestAnimationFrame(tick);
           return;
         }
         el.scrollTop = top;
-        track.style.transform = "";
-        track.style.willChange = "";
         document.documentElement.removeAttribute("data-snap-glide");
         animating = false;
-        travel = 0;
-        el.style.scrollSnapType = "";
+        hold();
       };
       frame = requestAnimationFrame(tick);
     };
 
     const onWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      if (animating) {
-        event.preventDefault();
-        if (Math.sign(event.deltaY) !== Math.sign(travel)) {
-          const { list, best } = nearest();
-          const reverse = best + (event.deltaY > 0 ? 1 : -1);
-          if (reverse >= 0 && reverse < list.length) go(reverse);
-        }
+      event.preventDefault();
+      if (held()) {
+        hold();
         return;
       }
+      const dy = wheelPixels(event);
       const { list, best } = nearest();
-      const dir = event.deltaY > 0 ? 1 : -1;
-      const next = best + dir;
-      if (next < 0 || next >= list.length) return;
+      const dir = dy > 0 ? 1 : -1;
       if (dir > 0 && best === 0) {
-        const bottom = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
-        if (el.scrollTop < bottom - 2) {
-          event.preventDefault();
-          const room = bottom - el.scrollTop;
-          if (event.deltaY < room) {
-            el.scrollTop += event.deltaY;
+        const limit = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
+        if (el.scrollTop < limit - 2) {
+          const room = limit - el.scrollTop;
+          if (dy < room) {
+            el.scrollTop += dy;
             return;
           }
-          go(next);
+          go(Math.min(best + 1, list.length - 1));
           return;
         }
       }
       if (dir < 0 && best === 0 && el.scrollTop > 2) {
-        event.preventDefault();
-        el.scrollTop = Math.max(0, el.scrollTop + event.deltaY);
+        el.scrollTop = Math.max(0, el.scrollTop + dy);
         return;
       }
-      event.preventDefault();
-      acc += event.deltaY;
+      const next = best + dir;
+      if (next < 0 || next >= list.length) return;
+      acc += dy;
       window.clearTimeout(accTimer);
       accTimer = window.setTimeout(() => {
         acc = 0;
@@ -158,8 +147,9 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
     };
 
     const onTouchMove = (event: TouchEvent) => {
-      if (animating) {
+      if (held()) {
         event.preventDefault();
+        hold();
         return;
       }
       const dy = touchY - event.touches[0].clientY;
@@ -167,26 +157,32 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
       if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx)) return;
       const { list, best } = nearest();
       const next = best + (dy > 0 ? 1 : -1);
-      if (next < 0 || next >= list.length) return;
+      if (next < 0 || next >= list.length) {
+        event.preventDefault();
+        return;
+      }
       if (dy > 0 && best === 0) {
-        const bottom = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
-        if (el.scrollTop < bottom - 2) return;
+        const limit = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
+        if (el.scrollTop < limit - 2) return;
       }
       if (dy < 0 && best === 0 && el.scrollTop > 2) return;
       event.preventDefault();
     };
 
     const onTouchEnd = (event: TouchEvent) => {
+      if (held()) return;
       const dy = touchY - event.changedTouches[0].clientY;
       const dx = touchX - event.changedTouches[0].clientX;
       if (Math.abs(dy) < COMMIT || Math.abs(dy) < Math.abs(dx)) return;
       const { list, best } = nearest();
+      const next = best + (dy > 0 ? 1 : -1);
+      if (next < 0 || next >= list.length) return;
       if (dy > 0 && best === 0) {
-        const bottom = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
-        if (el.scrollTop < bottom - 2) return;
+        const limit = list[0].offsetTop + list[0].offsetHeight - el.clientHeight;
+        if (el.scrollTop < limit - 2) return;
       }
       if (dy < 0 && best === 0 && el.scrollTop > 2) return;
-      go(best + (dy > 0 ? 1 : -1));
+      go(next);
     };
 
     const onKey = (event: KeyboardEvent) => {
@@ -201,10 +197,11 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
       const down = event.key === "ArrowDown" || event.key === "PageDown";
       const up = event.key === "ArrowUp" || event.key === "PageUp";
       if (!down && !up) return;
+      event.preventDefault();
+      if (held()) return;
       const { list, best } = nearest();
       const next = best + (down ? 1 : -1);
       if (next < 0 || next >= list.length) return;
-      event.preventDefault();
       go(next);
     };
 
@@ -224,10 +221,7 @@ export default function HomeSnap({ children }: { children: ReactNode }) {
       el.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKey);
       token += 1;
-      el.style.scrollSnapType = "";
       document.documentElement.removeAttribute("data-snap-glide");
-      track?.style.removeProperty("transform");
-      track?.style.removeProperty("will-change");
     };
   }, []);
 
