@@ -23,7 +23,7 @@ function SiteFooter({
   notes: ReturnType<typeof getPublishedNotes>;
 }) {
   return (
-    <footer data-snap>
+    <footer>
       <div className={`${frame} flex flex-col items-start gap-4 px-10 py-8 md:flex-row md:items-center md:justify-between lg:px-6 lg:py-10`}>
         <Logo className="h-5 w-auto lg:h-[24px]" />
         {notes.length > 0 ? (
@@ -49,7 +49,7 @@ export default function Home() {
 
   return (
     <HomeSnap>
-    <div data-snap className="home-screen flex min-h-[100dvh] flex-col bg-canvas">
+    <div className="home-screen flex flex-col bg-canvas">
       <nav aria-label="Primary" className="sr-only">
         <Link href="/">Home</Link>
         <a href={`mailto:${contactEmail}`}>Contact</a>

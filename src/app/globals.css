@@ -91,17 +91,10 @@ body {
   font-family: var(--font-sans);
 }
 
-.home-snap {
-  position: relative;
-  height: 100dvh;
-  overflow-y: auto;
+html:has(.home-snap) {
   overflow-anchor: none;
   scroll-behavior: auto;
-  overscroll-behavior: none;
-}
-
-.home-snap-track {
-  backface-visibility: hidden;
+  overscroll-behavior-y: none;
 }
 
 .home-screen {
@@ -118,14 +111,6 @@ body {
   isolation: isolate;
   overflow: hidden;
 }
-
-html:has(.home-snap),
-body:has(.home-snap) {
-  height: 100dvh;
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
 
 .port-ascii-layer {
   position: absolute;
